@@ -1,0 +1,5 @@
+com\oneshop\model\User.class
+com\oneshop\OneShopApplication.class
+com\oneshop\model\Product.class
+com\oneshop\model\Category.class
+com\oneshop\model\User$Role.class

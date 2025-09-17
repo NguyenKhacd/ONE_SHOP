@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html
+  lang="vi"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{decorators/main}"
+>
+  <head>
+    <title>Trang chủ - OneShop</title>
+  </head>
+  <body>
+    <div layout:fragment="content">
+      <!-- Hero Section -->
+      <section class="hero-section bg-primary text-white py-5">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-6">
+              <h1 class="display-4 fw-bold mb-4">
+                Mỹ phẩm cao cấp tại OneShop
+              </h1>
+              <p class="lead mb-4">
+                Khám phá bộ sưu tập mỹ phẩm đa dạng với chất lượng cao và giá cả
+                hợp lý. Từ chăm sóc da đến trang điểm, chúng tôi có tất cả những
+                gì bạn cần.
+              </p>
+              <a href="/products" class="btn btn-light btn-lg">
+                <i class="fas fa-shopping-bag me-2"></i>Mua sắm ngay
+              </a>
+            </div>
+            <div class="col-lg-6">
+              <img
+                src="/images/hero-cosmetics.jpg"
+                alt="Mỹ phẩm OneShop"
+                class="img-fluid rounded"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories Section -->
+      <section class="categories-section py-5">
+        <div class="container">
+          <h2 class="text-center mb-5">Danh mục sản phẩm</h2>
+          <div class="row">
+            <div class="col-md-3 mb-4" th:each="category : ${categories}">
+              <div class="card h-100 shadow-sm">
+                <img
+                  th:src="${category.imageUrl ?: '/images/category-default.jpg'}"
+                  th:alt="${category.name}"
+                  class="card-img-top"
+                  style="height: 200px; object-fit: cover"
+                />
+                <div class="card-body text-center">
+                  <h5 class="card-title" th:text="${category.name}"></h5>
+                  <p
+                    class="card-text text-muted"
+                    th:text="${category.description}"
+                  ></p>
+                  <a
+                    th:href="@{'/products/category/' + ${category.id}}"
+                    class="btn btn-outline-primary"
+                  >
+                    Xem sản phẩm
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Products Section -->
+      <section class="featured-products-section py-5 bg-light">
+        <div class="container">
+          <h2 class="text-center mb-5">Sản phẩm nổi bật</h2>
+          <div class="row">
+            <div
+              class="col-lg-3 col-md-6 mb-4"
+              th:each="product : ${featuredProducts}"
+            >
+              <div class="card h-100 shadow-sm">
+                <div class="position-relative">
+                  <img
+                    th:src="${product.imageUrl ?: '/images/product-default.jpg'}"
+                    th:alt="${product.name}"
+                    class="card-img-top"
+                    style="height: 250px; object-fit: cover"
+                  />
+                  <span
+                    class="position-absolute top-0 end-0 m-2 badge bg-danger"
+                    th:if="${product.getDiscountPercentage().compareTo(java.math.BigDecimal.ZERO) > 0}"
+                    th:text="'-' + ${product.getDiscountPercentage()} + '%'"
+                  ></span>
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title" th:text="${product.name}"></h6>
+                  <p
+                    class="card-text text-muted small"
+                    th:text="${product.brand}"
+                  ></p>
+                  <div class="mt-auto">
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <div>
+                        <span
+                          class="fw-bold text-primary"
+                          th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' ₫'"
+                        ></span>
+                        <span
+                          class="text-muted text-decoration-line-through ms-2"
+                          th:if="${product.originalPrice != null}"
+                          th:text="${#numbers.formatDecimal(product.originalPrice, 0, 'COMMA', 0, 'POINT')} + ' ₫'"
+                        ></span>
+                      </div>
+                      <span
+                        class="badge bg-success"
+                        th:if="${product.isInStock()}"
+                        >Còn hàng</span
+                      >
+                      <span
+                        class="badge bg-danger"
+                        th:unless="${product.isInStock()}"
+                        >Hết hàng</span
+                      >
+                    </div>
+                    <div class="mt-2">
+                      <a
+                        th:href="@{'/products/' + ${product.id}}"
+                        class="btn btn-outline-primary btn-sm w-100"
+                      >
+                        <i class="fas fa-eye me-1"></i>Xem chi tiết
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-center mt-4">
+            <a href="/products/featured" class="btn btn-primary"
+              >Xem tất cả sản phẩm nổi bật</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Latest Products Section -->
+      <section class="latest-products-section py-5">
+        <div class="container">
+          <h2 class="text-center mb-5">Sản phẩm mới nhất</h2>
+          <div class="row">
+            <div
+              class="col-lg-3 col-md-6 mb-4"
+              th:each="product : ${latestProducts}"
+            >
+              <div class="card h-100 shadow-sm">
+                <div class="position-relative">
+                  <img
+                    th:src="${product.imageUrl ?: '/images/product-default.jpg'}"
+                    th:alt="${product.name}"
+                    class="card-img-top"
+                    style="height: 250px; object-fit: cover"
+                  />
+                  <span
+                    class="position-absolute top-0 start-0 m-2 badge bg-success"
+                    >Mới</span
+                  >
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title" th:text="${product.name}"></h6>
+                  <p
+                    class="card-text text-muted small"
+                    th:text="${product.brand}"
+                  ></p>
+                  <div class="mt-auto">
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <span
+                        class="fw-bold text-primary"
+                        th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' ₫'"
+                      ></span>
+                      <span
+                        class="badge bg-success"
+                        th:if="${product.isInStock()}"
+                        >Còn hàng</span
+                      >
+                      <span
+                        class="badge bg-danger"
+                        th:unless="${product.isInStock()}"
+                        >Hết hàng</span
+                      >
+                    </div>
+                    <div class="mt-2">
+                      <a
+                        th:href="@{'/products/' + ${product.id}}"
+                        class="btn btn-outline-primary btn-sm w-100"
+                      >
+                        <i class="fas fa-eye me-1"></i>Xem chi tiết
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-center mt-4">
+            <a href="/products/latest" class="btn btn-primary"
+              >Xem tất cả sản phẩm mới</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="features-section py-5 bg-light">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-4 text-center mb-4">
+              <div class="feature-icon mb-3">
+                <i class="fas fa-shipping-fast fa-3x text-primary"></i>
+              </div>
+              <h5>Giao hàng nhanh</h5>
+              <p class="text-muted">
+                Giao hàng trong 24h tại TP.HCM và 2-3 ngày tại các tỉnh thành
+                khác.
+              </p>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+              <div class="feature-icon mb-3">
+                <i class="fas fa-shield-alt fa-3x text-primary"></i>
+              </div>
+              <h5>Chính hãng 100%</h5>
+              <p class="text-muted">
+                Tất cả sản phẩm đều là hàng chính hãng với giấy chứng nhận đầy
+                đủ.
+              </p>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+              <div class="feature-icon mb-3">
+                <i class="fas fa-undo fa-3x text-primary"></i>
+              </div>
+              <h5>Đổi trả dễ dàng</h5>
+              <p class="text-muted">
+                Chính sách đổi trả linh hoạt trong vòng 30 ngày kể từ ngày mua.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter Section -->
+      <section class="newsletter-section py-5 bg-primary text-white">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-md-6 text-center">
+              <h3 class="mb-3">Đăng ký nhận tin</h3>
+              <p class="mb-4">
+                Nhận thông tin về sản phẩm mới và ưu đãi đặc biệt
+              </p>
+              <form class="d-flex">
+                <input
+                  type="email"
+                  class="form-control me-2"
+                  placeholder="Nhập email của bạn"
+                />
+                <button class="btn btn-light" type="submit">Đăng ký</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+

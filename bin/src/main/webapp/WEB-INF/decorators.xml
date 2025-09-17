@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<decorators defaultdir="/WEB-INF/decorators">
+    <!-- Exclude paths from decoration -->
+    <excludes>
+        <pattern>/static/*</pattern>
+        <pattern>/css/*</pattern>
+        <pattern>/js/*</pattern>
+        <pattern>/images/*</pattern>
+        <pattern>/webjars/*</pattern>
+        <pattern>/api/*</pattern>
+    </excludes>
+    
+    <!-- Main decorator for all pages -->
+    <decorator name="main" page="main.html">
+        <pattern>/*</pattern>
+    </decorator>
+    
+    <!-- Admin decorator for admin pages -->
+    <decorator name="admin" page="admin.html">
+        <pattern>/admin/*</pattern>
+    </decorator>
+</decorators>
